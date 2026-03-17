@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cholistan Jeep Rally — Spectator Registration (Starter)</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Accessibility: keyboard users can jump directly to the form -->
+    <a href="#main">Skip to form</a>
+
+    <header>
+      <img
+        src="images/hero.jpg"
+        alt="A jeep driving in the desert during sunset."
+      />
+      <div>
+        <h1>Cholistan Jeep Rally — Spectator Registration (Starter)</h1>
+        <p>
+          This in-class form is inspired by desert tourism in Southern Punjab
+          (Cholistan). In real events, organizers collect basic contact + safety
+          information to manage crowds.
+        </p>
+        <p>
+          GK hook (2 minutes): What is <strong>Derawar Fort</strong>, and why do
+          desert rallies often use fixed meeting points?
+        </p>
+      </div>
+    </header>
+
+    <main id="main">
+      <form action="#" method="post">
+        <!--
+        TODO-1 (Labels):
+        - For EVERY input/select/textarea you add, create a matching <label>.
+        - Use explicit association: label[for] MUST match input/select/textarea[id].
+        - Example:
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" ...>
+           
+        TODO-2 (Constraints):
+        - Use correct input types: email, tel, date, time, number.
+        - Add required fields + constraints using required, minlength/maxlength, min/max, pattern.
+        - Examples:
+            - CNIC last 4 digits: pattern="[0-9]{4}" maxlength="4"
+            - Attendees: min="1" max="8"
+
+        TODO-3 (Accessibility basics):
+        - Group related radio/checkbox options using <fieldset> and <legend>.
+        - Provide short help text with <small id="..."> ... </small>
+          and connect it using aria-describedby on the input.
+      -->
+
+        <fieldset>
+          <!-- fields like name full name ,date , time age-->
+          <legend>Attendee details</legend>
+
+          <div>
+            <label for="fullName">Full name *</label>
+            <!--fullname is attribute of for -->
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              required
+              minlength="3"
+              maxlength="60"
+              autocomplete="name"
+              placeholder="e.g., Omer Ajmal"
+            />
+            <!--place holder usually used in text values not in date time andit will vanish when user input 
+              auto complete can saved user info and when user try to input it will auto complete basic info  -->
+            <small id="nameHelp">Use your real name (min 3 characters).</small>
+          </div>
+          <!--these small are like constraint for user -->
+
+          <div>
+            <label for="email">Email *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@example.com"
+            />
+          </div>
+
+          <div>
+            <label for="phone">Mobile (Pakistan) *</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              inputmode="tel"
+              placeholder="03XXXXXXXXX"
+              aria-describedby="phoneHelp"
+            />
+            <small id="phoneHelp"
+              >Format: 03XXXXXXXXX (11 digits). Add pattern in TODO-2.</small
+            >
+          </div>
+
+          <div>
+            <label for="city">City *</label
+            ><!--for associate krny ky liay agr kahin city likha hoa ho for ka city usy associate kry ga -->
+            <select id="city" required>
+              <option value="bwpc">bahawalpur (city)</option>
+              <option value="bwps">bahawalpur (sadar)</option>
+              <!--value is attribute of every input type
+              usecase :
+             . user ky input ko restrict krna 
+             .assessibility
+             . which we input  value in forms o-->
+              <option value="mux">multan</option>
+              <option value="Lhr">lahore</option>
+              <option value="khi">karachi</option>
+              <option value="other">other</option>
+            </select>
+          </div>
+          <!--lhr , khi are codes usually identify value and laso give the values -->
+          <div>
+            <label for="age">Age *</label>
+            <input
+              id="age"
+              type="number"
+              placeholder="eg. 15-30"
+              min="18"
+              max="65"
+              required
+            />
+          </div>
+          <div>
+            <label for="CNIC">CNIC *</label>
+            <input
+              id="CNIC"
+              name="CNIC"
+              type="number"
+              required
+              placeholder="eg. 1234..."
+              min="1111"
+              max="999"
+            />
+            <small id="Cnichelp">Format: 0000 Enter last 4 digits.</small>
+          </div>
+        </fieldset>
+        <filedset>
+          <legend>Gender *</legend>
+          <div>
+            <input
+              id="Male"
+              type="radio"
+              name="gender"
+              value="male"
+            /><!--server pr name sy access hota hy name deny sy ya sab group main ho jaty hin. same name addkrin gy. in main sy koi ik select ho . submit side pr hamin value sy mily  ga . jo select hoa ho ga-->
+            <label for="male">Male </label>
+          </div>
+          <div>
+            <input id="female" type="radio" name="gender" value="female" />
+            <label for="female">Female</label>
+          </div>
+          <div>
+            <input id="gender" type="radio" name="gender" value="other" />
+            <label for="other">other</label>
+          </div>
+        </filedset>
+        <fieldset>
+          <legend>languages *</legend>
+          <div>
+            <input type="checkbox" id="english" name="english" />
+            <label for="english">English</label>
+          </div>
+          <div>
+            <input type="checkbox" id="urdu" name="urdu" />
+            <label for="urdu">Urdu</label>
+          </div>
+          <div>
+            <input type="checkbox" id="punjabi" name="punjabi" />
+            <label for="punjabi">Punjabi</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Visit plan</legend>
+
+          <div>
+            <label for="visitDate">Date of visit *</label>
+            <input
+              id="visitDate"
+              name="visitDate"
+              type="date"
+              required
+              aria-describedby="dateHelp"
+            />
+            <small id="dateHelp">No past dates (JS can help).</small>
+          </div>
+
+          <div>
+            <label for="arrivalTime">Arrival time *</label>
+            <input id="arrivalTime" name="arrivalTime" type="time" required />
+          </div>
+          <div>
+            <label id="meeting ">meeting point *</label>
+            <select id="meeting-point">
+              <option value=" ">select meeting point ---</option>
+              <option>Derawar fort</option>
+              <option>Rally camp</option>
+              <option>Route view</option>
+              <option>other (confirm by call)</option>
+            </select>
+          </div>
+          <div>
+            <label for="num-attendees">Numberof attendees *</label>
+            <input id="num-attendees" type="number" min="1" max="8" required />
+            <small id="attendees instruction"
+              >limit: 1-8(for crowd managment)</small
+            >
+          </div>
+          <div>
+            <label id="vechile">vehicle type *</label>
+            <select id="vechile">
+              <option value=" ">select...</option>
+              <option>car</option>
+              <option>Geep</option>
+              <option>coaster</option>
+              <option>Motorbike</option>
+              <option>other</option>
+            </select>
+          </div>
+          <!--todo : add attendees count (number),vehicle type , meeting point -->
+        </fieldset>
+        <fieldset>
+          <legend>Safety & consent</legend>
+
+          <div>
+            <label>
+              <input id="agree" name="agree" type="checkbox" required />
+              I will follow safety instructions and keep the area clean. *
+            </label>
+          </div>
+
+          <div>
+            <label for="medicalNote">Medical notes (optional)</label>
+            <textarea
+              id="medicalNote"
+              name="medicalNote"
+              maxlength="200"
+              aria-describedby="noteHelp"
+            ></textarea>
+            <small id="noteHelp"
+              >Max 200 characters. Characters used:
+              <span id="noteCount">0</span></small
+            >
+          </div>
+        </fieldset>
+
+        <div>
+          <button type="submit">Submit registration</button>
+          <button type="reset">Reset</button>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      Tip: Try submitting with empty required fields to observe native browser
+      validation.
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
+<!-- in which scnerio label and place holder used except assesbility  -->
